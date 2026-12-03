@@ -1,1 +1,0 @@
-import{RnObject as i}from"../../core/RnObject.js";var t=class extends i{constructor(){super(...arguments);this.am=0;this.TT=0;this.hp=[]}async setup(s,p){this.am=s,this.TT=p}setExpressions(s){this.hp=s}};export{t as DeferredRenderPipeline};
