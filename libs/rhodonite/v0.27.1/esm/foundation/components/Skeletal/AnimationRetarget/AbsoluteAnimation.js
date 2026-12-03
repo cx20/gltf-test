@@ -1,1 +1,0 @@
-var e=class{constructor(t){this.Ea=t}getEntity(){return this.Ea}retargetQuaternion(t){return this.Ea.getTransform().localRotationInner}retargetTranslate(t){return this.Ea.getTransform().localPositionInner}retargetScale(t){return this.Ea.getTransform().localScaleInner}};export{e as AbsoluteAnimation};
