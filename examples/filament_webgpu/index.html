@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>[WebGPU] filament + glTFLoader</title>
+<meta charset="utf-8">
+<link rel="stylesheet" type="text/css" media="screen,print" href="style.css" />
+<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
+<script src="../../sampleModels/model-index.js"></script>
+<script src="../../tutorialModels/model-index.js"></script>
+<script src="../../tutorialModels/pbr-model-index.js"></script>
+<script src="../../tutorialModels/further-pbr-model-index.js"></script>
+<script src="../../tutorialModels/feature-test-model-index.js"></script>
+<script src="../../tutorialModels/compare-pbr-model-index.js"></script>
+<script src="../../tutorialModels/extension-test-model-index.js"></script>
+<script src="../../tutorialModels/wip-extension-test-model-index.js"></script>
+<script src="../../libs/filament/v1.81.0/filament.js"></script>
+<script src="https://cx20.github.io/gltf-test/libs/babylonjs/dev/HavokPhysics_umd.js"></script>
+<script src="https://unpkg.com/gl-matrix@2.8.1/dist/gl-matrix.js"></script>
+<script src="https://unpkg.com/gltumble"></script>
+<!-- dat.gui.js -->
+<script src="../../libs/common/dat.gui.js"></script>
+</head>
+<body>
+<div id="container">
+    <canvas></canvas>
+    <pre id="messages"></pre>
+    <div id="dropZone" class="drop-zone hidden">
+        <div class="drop-zone__panel">
+            <div class="drop-zone__title">Drop glTF Model</div>
+            <div id="dropZoneMessage" class="drop-zone__message">Drag &amp; drop a .glb or .gltf model here, or click to choose files.</div>
+        </div>
+    </div>
+    <input id="fileInput" type="file" accept=".glb,.gltf,.bin,image/*" multiple hidden />
+</div>
+<script src="index.js"></script>
+</body>
+</html>
