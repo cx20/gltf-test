@@ -28,7 +28,7 @@ function getInitialModelInfo() {
     return modelInfo;
 }
 
-const pcRoot = '../../libs/playcanvas/v2.22.1';
+const pcRoot = '../../libs/playcanvas/v2.24.3';
 const DEFAULT_NAME = "[default]";
 const initialModelInfo = getInitialModelInfo();
 const dropZone = document.getElementById('dropZone');
