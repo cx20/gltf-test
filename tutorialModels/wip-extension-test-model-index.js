@@ -4,7 +4,10 @@ var TutorialWipExtensionTestModelIndex = {};
 
 TutorialWipExtensionTestModelIndex.List = [
     {category:'tutorialModels', name:'MarblesForever', screenshot:'screenshot/screenshot.jpg', scale:2},
+    {category:'tutorialModels', name:'ScatterAnemone', screenshot:'screenshot/screenshot.jpg', scale:2},
     {category:'tutorialModels', name:'ScatteringSkull', screenshot:'screenshot/screenshot.jpg', scale:6},
+    {category:'tutorialModels', name:'ScatterPlant', screenshot:'screenshot/screenshot.jpg', scale:3},
+    {category:'tutorialModels', name:'ScatterTest', screenshot:'screenshot/screenshot.jpg', scale:0.3},
     {category:'tutorialModels', name:'TrafficCone', screenshot:'screenshot/screenshot.jpg', scale:2},
 ];
 
