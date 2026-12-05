@@ -33,10 +33,8 @@ TutorialModelIndex.getEmbeddedFolderName = function(name) {
     let suffixHash = {
         'AnimatedMorphCube': '-Binary',
         'AnimatedMorphSphere': '-Binary',
-        'SimpleMaterial': '-Embedded-buffer',
         'AdvancedMaterial': '-Embedded-buffer',
         'SimpleOpacity': '-Embedded-buffer',
-        'SimpleTexture': '-Embedded-buffer',
         //'SimpleSkin': '-Embedded-buffers'
         'SimpleInstancing': '-Binary',
         'InterpolationTest':  '-Binary',

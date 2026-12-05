@@ -137,7 +137,8 @@ function makeSampleModelLinks() {
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'sampleModels', modelName, 'glTF-Binary', scale));
             }
-            if (modelName != 'BoxInterleaved' 
+            if (modelName != 'BoxAnimated' 
+             && modelName != 'BoxInterleaved' 
              && modelName != 'BoxTextured' 
              && modelName != 'BoxTexturedNonPowerOfTwo' 
              && modelName != 'BoxVertexColors' 
@@ -153,6 +154,8 @@ function makeSampleModelLinks() {
             if (modelName == 'BrainStem') {
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Meshopt', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Meshopt-EXT', scale));
             }
             tr.appendChild(td);
         }
@@ -310,8 +313,10 @@ function makeTutorialFurtherPbrModelLinks() {
             let td = document.createElement('td');
             td.setAttribute('width', '100');
             td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
-            //td.appendChild(document.createElement('br'));
-            //td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+            if (modelName == 'AntiqueCamera') {
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+            }
             //td.appendChild(document.createElement('br'));
             //td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-pbrSpecularGlossiness', scale));
             tr.appendChild(td);
@@ -361,9 +366,12 @@ function makeTutorialFeatureTestModelLinks() {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Draco', scale));
-            } else if ( modelName == 'MetalRoughSpheresNoTextures' 
+            } else if ( modelName == 'Knight' 
+                     || modelName == 'MetalRoughSpheresNoTextures' 
                      || modelName == 'MorphStressTest' 
                      || modelName == 'NegativeScaleTest' 
+                     || modelName == 'NodePerformanceTest' 
+                     || modelName == 'RecursiveSkeletons' 
                      || modelName == 'SuzanneMorphSparse' 
                      || modelName == 'TextureEncodingTest' 
                      || modelName == 'TextureLinearInterpolationTest' 
@@ -371,11 +379,9 @@ function makeTutorialFeatureTestModelLinks() {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
-            } else if ( modelName == 'RecursiveSkeletons' 
+            } else if ( modelName == 'BoomBoxWithAxes' 
                      || modelName == 'PrimitiveModeNormalsTest' ) {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
-            } else if ( modelName == 'NodePerformanceTest') {
-                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
             } else {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
                 td.appendChild(document.createElement('br'));
@@ -493,7 +499,16 @@ function makeTutorialExtensionTestModelLinks() {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-IBL', scale));
-            } else if ( modelName == 'AttenuationTest'
+            } else if ( modelName == 'AnimateAllTheThings'
+                     || modelName == 'AnimatedColorsCube'
+                     || modelName == 'AnimatedWaterfall'
+                     || modelName == 'AnimationPointerUVs'
+                     || modelName == 'AnisotropyDiscTest'
+                     || modelName == 'AnisotropyRotationTest'
+                     || modelName == 'AnisotropyStrengthTest'
+                     || modelName == 'AttenuationTest'
+                     || modelName == 'CarbonFibre'
+                     || modelName == 'ChairDamaskPurplegold'
                      || modelName == 'ClearCoatCarbonFibre'
                      || modelName == 'ClearCoatCarPaint'
                      || modelName == 'ClearCoatTest'
@@ -505,7 +520,9 @@ function makeTutorialExtensionTestModelLinks() {
                      || modelName == 'DiffuseTransmissionTest'
                      || modelName == 'DirectionalLight'
                      || modelName == 'DispersionTest'
+                     || modelName == 'DragonAttenuation-MaterialAnimation'
                      || modelName == 'DragonDispersion'
+                     || modelName == 'EmissiveFireflies'
                      || modelName == 'EmissiveStrengthTest'
                      || modelName == 'GlamVelvetSofa'
                      || modelName == 'GlassBrokenWindow'
@@ -546,6 +563,18 @@ function makeTutorialExtensionTestModelLinks() {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+            } else if ( modelName == 'ABeautifulGame' ) {
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary-KTX-ETC1S-Draco', scale));
+            } else if ( modelName == 'AnisotropyBarnLamp' ) {
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-KTX-BasisU', scale));
             } else if ( modelName == 'SunglassesKhronos' ) {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
                 td.appendChild(document.createElement('br'));
@@ -561,6 +590,8 @@ function makeTutorialExtensionTestModelLinks() {
             } else if ( modelName == 'CarConcept' ) {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
                 td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+                td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-JPG', scale));
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-KTX-BasisU-Draco', scale));
@@ -571,11 +602,18 @@ function makeTutorialExtensionTestModelLinks() {
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
                 td.appendChild(document.createElement('br'));
-                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-KTX', scale));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-KTX-BasisU', scale));
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-WEBP', scale));
-            } else if (modelName == 'DragonAttenuation'
-                    || modelName == 'MeshoptCubeTest') {
+            } else if (modelName == 'DragonAttenuation') {
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Meshopt', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Meshopt-EXT', scale));
+            } else if (modelName == 'MeshoptCubeTest') {
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
                 td.appendChild(document.createElement('br'));
                 td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Meshopt', scale));
@@ -638,13 +676,9 @@ function makeTutorialWipExtensionTestModelLinks() {
             let td = document.createElement('td');
             td.setAttribute('width', '100');
 
-            if ( modelName == 'TrafficCone' ) {
-                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
-            } else {
-                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
-                td.appendChild(document.createElement('br'));
-                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
-            }
+            td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
+            td.appendChild(document.createElement('br'));
+            td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
 
             tr.appendChild(td);
         }
@@ -658,6 +692,7 @@ function replaceContentName(type) {
         "glTF-Embedded": "[Embed]",
         "glTF-Embedded-buffer": "[Embed]",
         "glTF-Binary": "[Binary]",
+        "glTF-Binary-KTX-ETC1S-Draco": "[Binary/KTX/ETC1S/Draco]",
         "glTF-pbrSpecularGlossiness": "[SpecGloss]",
         "glTF-Draco": "[Draco]",
         "glTF-Quantized": "[Quantized]",
@@ -672,6 +707,7 @@ function replaceContentName(type) {
         "glTF-KTX2": "[KTX2]",
         "glTF-WEBP": "[WEBP]",
         "glTF-Meshopt": "[Meshopt]",
+        "glTF-Meshopt-EXT": "[Meshopt-EXT]",
         "glTF-Meshopt-KTX2": "[Meshopt-KTX2]",
     }
     return hashMap[type] ? hashMap[type] : type;

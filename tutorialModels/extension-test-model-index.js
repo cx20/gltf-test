@@ -129,6 +129,7 @@ TutorialExtensionTestModelIndex.getCurrentModel = function() {
             modelInfoCollection[options.model].variant = options.variant;
         }
         if (options.type == 'glTF-Binary' 
+         || options.type == 'glTF-Binary-KTX-ETC1S-Draco' && options.model == 'ABeautifulGame'
          || options.type == 'glTF-Draco'        && options.model == 'MorphPrimitivesTest'
          || options.type == 'glTF-Draco'        && options.model == 'CarbonFrameBike'
          || options.type == 'glTF-Draco-KTX2'   && options.model == 'CarbonFrameBike'
