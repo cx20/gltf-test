@@ -1,6 +1,6 @@
 {
   "asset": {
-    "generator": "glTF-Transform v3.2.1",
+    "generator": "glTF-Transform v4.3.0",
     "version": "2.0"
   },
   "accessors": [
@@ -642,7 +642,6 @@
     },
     {
       "name": "LensesMat",
-      "alphaMode": "BLEND",
       "pbrMetallicRoughness": {
         "baseColorTexture": {
           "index": 12
@@ -656,6 +655,11 @@
       },
       "occlusionTexture": {
         "index": 14
+      },
+      "extensions": {
+        "KHR_materials_transmission": {
+          "transmissionFactor": 1
+        }
       }
     }
   ],
@@ -797,6 +801,7 @@
   ],
   "scene": 0,
   "extensionsUsed": [
+    "KHR_materials_transmission",
     "KHR_texture_basisu"
   ],
   "extensionsRequired": [
