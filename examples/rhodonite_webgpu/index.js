@@ -192,7 +192,7 @@ async function initEngine() {
         isUboEnabled: false
     });
     engine = await Rn.Engine.init({
-        approach: Rn.ProcessApproach.WebGPU,
+        backend: Rn.RenderBackend.WebGPU,
         canvas,
         config,
     });
