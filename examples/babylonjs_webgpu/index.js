@@ -400,6 +400,18 @@ let createScene = function(engine, modelSource) {
     return loadPromise.then(async function (newScene) {
         scene = newScene;
 
+        // Workaround for the KHR_node_visibility loader extension (still present in
+        // Babylon.js 9.40.0): it sets inheritVisibility on every glTF node, but on the
+        // per-primitive child meshes only when the node itself is hidden. A mesh with
+        // several primitives therefore stays visible under a hidden ancestor (e.g. the
+        // GAME OVER banner of TowerDefense). Models without the extension never get
+        // inheritVisibility on their nodes, so this does nothing for them.
+        scene.meshes.forEach(function(mesh) {
+            if (mesh.parent && mesh.parent.inheritVisibility) {
+                mesh.inheritVisibility = true;
+            }
+        });
+
         if (BABYLON.GLTFPhysicsExport) {
             // Capture for a self-contained .glb always, and for any remote
             // model (so .gltf + .bin test models round-trip too).
