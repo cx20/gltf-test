@@ -3,7 +3,11 @@
 var TutorialWipExtensionTestModelIndex = {};
 
 TutorialWipExtensionTestModelIndex.List = [
+    {category:'tutorialModels', name:'BowShooting', screenshot:'screenshot/screenshot.jpg', scale:0.1},
+    {category:'tutorialModels', name:'Calculator', screenshot:'screenshot/screenshot.jpg', scale:1},
     {category:'tutorialModels', name:'MarblesForever', screenshot:'screenshot/screenshot.jpg', scale:2},
+    {category:'tutorialModels', name:'MiniChess', screenshot:'screenshot/screenshot.jpg', scale:0.2},
+    {category:'tutorialModels', name:'PhysicsMath', screenshot:'screenshot/screenshot.jpg', scale:0.2},
     {category:'tutorialModels', name:'ScatterAnemone', screenshot:'screenshot/screenshot.jpg', scale:2},
     {category:'tutorialModels', name:'ScatterAnisotropy', screenshot:'screenshot/screenshot.webp', scale:3},
     {category:'tutorialModels', name:'ScatterColorAndDensity', screenshot:'screenshot/screenshot.webp', scale:4},
@@ -12,7 +16,11 @@ TutorialWipExtensionTestModelIndex.List = [
     {category:'tutorialModels', name:'ScatterStrength', screenshot:'screenshot/screenshot.webp', scale:4},
     {category:'tutorialModels', name:'ScatterStrengthThin-Walled', screenshot:'screenshot/screenshot.webp', scale:4},
     {category:'tutorialModels', name:'ScatterTest', screenshot:'screenshot/screenshot.jpg', scale:0.3},
+    {category:'tutorialModels', name:'Sundial', screenshot:'screenshot/screenshot.jpg', scale:2},
+    {category:'tutorialModels', name:'TowerDefense', screenshot:'screenshot/screenshot.jpg', scale:0.07},
     {category:'tutorialModels', name:'TrafficCone', screenshot:'screenshot/screenshot.jpg', scale:2},
+    {category:'tutorialModels', name:'TrafficLight', screenshot:'screenshot/screenshot.jpg', scale:0.4},
+    {category:'tutorialModels', name:'WhackAMole', screenshot:'screenshot/screenshot.jpg', scale:1},
 ];
 
 TutorialWipExtensionTestModelIndex.getScreenshot = function(name) {

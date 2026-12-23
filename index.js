@@ -676,9 +676,13 @@ function makeTutorialWipExtensionTestModelLinks() {
             let td = document.createElement('td');
             td.setAttribute('width', '100');
 
-            td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
-            td.appendChild(document.createElement('br'));
-            td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+            if (modelName == 'MiniChess') {
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+            } else {
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF', scale));
+                td.appendChild(document.createElement('br'));
+                td.appendChild(createlink(engines[i].name, 'tutorialModels', modelName, 'glTF-Binary', scale));
+            }
 
             tr.appendChild(td);
         }
