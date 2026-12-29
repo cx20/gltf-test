@@ -452,8 +452,8 @@ function draw(frame) {
     //if (window.isAnimating) {
         const date = new Date();
         const time = (date.getTime() - startTime) / 1000;
-        Rn.AnimationComponent.globalTime = time;
-        if (time > Rn.AnimationComponent.endInputValue) {
+        Rn.AnimationComponent.setGlobalTime(engine, time);
+        if (time > Rn.AnimationComponent.getEndInputValue(engine)) {
             startTime = date.getTime();
         }
     //}
