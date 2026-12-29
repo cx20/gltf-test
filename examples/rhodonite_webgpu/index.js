@@ -243,12 +243,8 @@ async function initEngine() {
     });
 
     guiIBL.onChange(function(value) {
-        const meshRendererComponents = engine.componentRepository.getComponentsWithType(Rn.MeshRendererComponent);
-        for (let i = 0; i < meshRendererComponents.length; i++) {
-            const meshRendererComponent = meshRendererComponents[i];
-            meshRendererComponent.specularCubeMapContribution = value ? 1.0 : 0.0;
-            meshRendererComponent.diffuseCubeMapContribution = value ? 1.0 : 0.0;
-        }
+        forwardRenderPipeline.setDiffuseIBLContribution(value ? 1.0 : 0.0);
+        forwardRenderPipeline.setSpecularIBLContribution(value ? 1.0 : 0.0);
     });
 
     // env
@@ -456,8 +452,8 @@ function draw(frame) {
     //if (window.isAnimating) {
         const date = new Date();
         const time = (date.getTime() - startTime) / 1000;
-        Rn.AnimationComponent.globalTime = time;
-        if (time > Rn.AnimationComponent.endInputValue) {
+        Rn.AnimationComponent.setGlobalTime(engine, time);
+        if (time > Rn.AnimationComponent.getEndInputValue(engine)) {
             startTime = date.getTime();
         }
     //}
@@ -573,9 +569,9 @@ async function createEnvCubeExpression(engine, baseuri, cameraEntity) {
     minFilter: Rn.TextureParameter.Linear,
     magFilter: Rn.TextureParameter.Linear,
   });
-  sphereMaterial.setTextureParameter("colorEnvTexture", environmentCubeTexture, sampler);
-  sphereMaterial.setParameter("envHdriFormat", Rn.HdriFormat.LDR_SRGB.index);
-  sphereMaterial.setParameter("makeOutputSrgb", 0);
+  sphereMaterial.params.colorEnvTexture = { texture: environmentCubeTexture, sampler: sampler };
+  sphereMaterial.params.envHdriFormat = Rn.HdriFormat.LDR_SRGB.index;
+  sphereMaterial.params.makeOutputSrgb = false;
 
   const spherePrimitive = new Rn.Sphere(engine);
   spherePrimitive.generate({
